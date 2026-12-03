@@ -429,4 +429,20 @@ When PFX is non-nil, ignore the prompt and just install"
   "Store all agent-shell data in a \"~/.emacs.d/.agent-shell/\""
   (expand-file-name subdir (expand-file-name ".agent-shell" user-emacs-directory)))
 
+(defun galactic-emacs-agent-shell-select ()
+  "Display all agent-shell buffers in a Helm popup for selection.
+If no agent-shell buffers exist, display a message."
+  (interactive)
+  (let ((agent-buffers (seq-filter
+                        (lambda (buf)
+                          (string-prefix-p "Kiro Agent @" (buffer-name buf)))
+                        (buffer-list))))
+    (if (null agent-buffers)
+        (message "No agent-shell buffers found. Use C-c k A to start one.")
+      (helm :sources (helm-build-sync-source "Agent Shell Buffers"
+                       :candidates (mapcar #'buffer-name agent-buffers)
+                       :action '(("Switch to buffer" . switch-to-buffer)
+                                 ("Kill buffer" . kill-buffer)))
+            :buffer "*helm agent-shell*"))))
+
 ;;; helper-functions.el ends here

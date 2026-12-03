@@ -21,7 +21,7 @@
 
 | Key     | Function                                |
 |:--------|:----------------------------------------|
-| C-c k a | agent-shell                             |
+| C-c k a | galactic-emacs-agent-shell-select       |
 | C-c k A | agent-shell-new-shell                   |
 | C-c k ! | agent-shell-insert-shell-command-output |
 
